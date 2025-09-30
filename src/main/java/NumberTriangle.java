@@ -89,7 +89,6 @@ public class NumberTriangle {
      *
      */
     public int retrieve(String path) {
-        // TODO implement this method
         if (path.isEmpty()) {
             return root;
         }
@@ -118,7 +117,6 @@ public class NumberTriangle {
         BufferedReader br = new BufferedReader(new InputStreamReader(inputStream));
 
 
-        // TODO define any variables that you want to use to store things
         ArrayList<ArrayList<NumberTriangle>> rows = new ArrayList<>();
 
         // will need to return the top of the NumberTriangle,
@@ -128,7 +126,6 @@ public class NumberTriangle {
         String line = br.readLine();
         while (line != null) {
 
-            // TODO process the line
             String[] nums = line.trim().split("\\s+");
             ArrayList<NumberTriangle> currentRow = new ArrayList<>();
 
