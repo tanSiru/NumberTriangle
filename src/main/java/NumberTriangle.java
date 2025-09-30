@@ -1,4 +1,5 @@
 import java.io.*;
+import java.util.ArrayList;
 
 /**
  * This is the provided NumberTriangle class to be used in this coding task.
@@ -88,8 +89,14 @@ public class NumberTriangle {
      *
      */
     public int retrieve(String path) {
-        // TODO implement this method
-        return -1;
+        if (path.isEmpty()) {
+            return root;
+        }
+        if(path.substring(0,1).equals("l")){
+            return left.retrieve(path.substring(1));
+        }else{
+            return right.retrieve(path.substring(1));
+        }
     }
 
     /** Read in the NumberTriangle structure from a file.
@@ -110,7 +117,7 @@ public class NumberTriangle {
         BufferedReader br = new BufferedReader(new InputStreamReader(inputStream));
 
 
-        // TODO define any variables that you want to use to store things
+        ArrayList<ArrayList<NumberTriangle>> rows = new ArrayList<>();
 
         // will need to return the top of the NumberTriangle,
         // so might want a variable for that.
@@ -119,15 +126,28 @@ public class NumberTriangle {
         String line = br.readLine();
         while (line != null) {
 
-            // remove when done; this line is included so running starter code prints the contents of the file
-            System.out.println(line);
+            String[] nums = line.trim().split("\\s+");
+            ArrayList<NumberTriangle> currentRow = new ArrayList<>();
 
-            // TODO process the line
+            for (String num : nums) {
+                currentRow.add(new NumberTriangle(Integer.parseInt(num)));
+            }
+
+            if (!rows.isEmpty()) {
+                ArrayList<NumberTriangle> prevRow = rows.get(rows.size() - 1);
+                for (int i = 0; i < prevRow.size(); i++) {
+                    prevRow.get(i).setLeft(currentRow.get(i));
+                    prevRow.get(i).setRight(currentRow.get(i + 1));
+                }
+            }
+
+            rows.add(currentRow);
 
             //read the next line
             line = br.readLine();
         }
         br.close();
+        top = rows.get(0).get(0);
         return top;
     }
 
